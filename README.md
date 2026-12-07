@@ -1,6 +1,6 @@
 # When to stop a spring-network solve
 
-For 854 of 1,024 strong stiffness fields, energy bounds alone settled whether a prescribed cut released more energy than the uniform network. Estimating the value is a different request. On a separate 48-field panel, those bounds reached 2% relative accuracy zero times.
+I tested an early stopping rule on generated spring networks. For 854 of 1,024 strong stiffness fields, energy bounds alone settled whether a prescribed cut released more energy than the uniform network. Estimating the value is a different request. On a separate 48-field panel, those bounds reached 2% relative accuracy zero times.
 
 ![Solve times and certified scalar estimates across network sizes for strong distributed fields](study/scaling.png)
 
@@ -8,7 +8,7 @@ On the 42,848-unknown network, full Cholesky took 71.9 ms including setup for th
 
 Run `python study/verify_threshold_compare.py` for the threshold classifications and `python study/verify_scaling.py` for the size sweep. Both read the released tables. To fit and time the solvers on another machine, use the [study environment and commands](study/README.md). The root solver runs the earlier uniform-lattice experiment.
 
-Numerical benchmark by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
+Numerical benchmark by Vedant Thaker. [Edition history](study/PREPARATION.md) · [Technical-report catalog](https://github.com/VEDANT1602/research-library/blob/main/CATALOG.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
