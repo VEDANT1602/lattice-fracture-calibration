@@ -1,8 +1,14 @@
-# When a stiffness query can stop before a point solve
+# When to stop a spring-network solve
 
-Numerical benchmark by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026.
+For 854 of 1,024 strong stiffness fields, energy bounds alone settled whether a prescribed cut released more energy than the uniform network. Estimating the value is a different request. On a separate 48-field panel, those bounds reached 2% relative accuracy zero times.
 
-Whether to factor a cut spring network depends on what the caller needs. On a 42,848-unknown network, classical trial-energy bounds settled 854 of 1,024 decisions about whether the response exceeded the uniform-network value. Those bounds alone reached 2% relative accuracy on none of 48 strong fields in a separate value-estimation panel. For eight additional strong fields, a certified scalar estimate took 244.4 ms in total, including setup, against 283.5 ms for full solves with reused-pattern Cholesky. For the first field alone, Cholesky was faster (71.9 versus 91.9 ms). The scalar method first recovered its setup cost on the fourth field in seed order. The benchmark quantifies the cost of these two requested outputs under a fixed load and prescribed cut.
+![Solve times and certified scalar estimates across network sizes for strong distributed fields](study/scaling.png)
+
+On the 42,848-unknown network, full Cholesky took 71.9 ms including setup for the first field, versus 91.9 ms for the scalar method. The scalar approach first made up its setup time on the fourth field in the recorded order. For eight fields the totals were 283.5 and 244.4 ms respectively. Those timing comparisons use one benchmark fixture and its recorded machine. [Amortization by size and field](study/scaling_amortization.csv) · [Timing environment](study/scaling_environment.json)
+
+Run `python study/verify_threshold_compare.py` for the threshold classifications and `python study/verify_scaling.py` for the size sweep. Both read the released tables. To fit and time the solvers on another machine, use the [study environment and commands](study/README.md). The root solver runs the earlier uniform-lattice experiment.
+
+Numerical benchmark by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
